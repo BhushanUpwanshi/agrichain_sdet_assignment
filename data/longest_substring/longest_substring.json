@@ -1,0 +1,13 @@
+[
+  {"input": "abcabcbb", "expected": 3, "tags": ["smoke"]},
+  {"input": "bbbbb",    "expected": 1, "tags": ["smoke"]},
+  {"input": "pwwkew",   "expected": 3, "tags": ["smoke"]},
+  {"input": "",         "expected": 0, "tags": ["edge"]},
+  {"input": "a",        "expected": 1, "tags": ["edge"]},
+  {"input": "abba",     "expected": 2, "tags": ["edge"]},
+  {"input": "dvdf",     "expected": 3, "tags": ["edge"]},
+  {"input": "a b c a",  "expected": 3, "tags": ["edge"]},
+  {"input": "aA",       "expected": 2, "tags": ["edge"]},
+  {"input": "12!@12",   "expected": 4, "tags": ["edge"]},
+  {"input": "éàéà",     "expected": 2, "tags": ["unicode"]}
+]
