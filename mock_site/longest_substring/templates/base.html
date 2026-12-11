@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Agrichain{% endblock %}</title>
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; border-bottom: 1px solid #333;
+    }
+    .logo { width: 160px; height: 90px; }
+    .site-title { font-size: 44px; font-weight: normal; margin: 0; }
+    .auth-links { display: flex; flex-direction: column; gap: 12px; font-size: 22px; }
+    main, .stack { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 48px 16px; }
+    .stack { padding: 0; }
+    input[type="text"] { width: 380px; max-width: 90vw; padding: 8px; font-size: 22px; border: 2px solid #222; }
+    button { padding: 6px 48px; font-size: 26px; border: 1px solid #222; border-radius: 6px; background: #eee; cursor: pointer; }
+    .error { color: #b00020; margin: 0; }
+    .output-label { font-size: 22px; margin: 0; }
+    .output-value { font-size: 44px; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <svg class="logo" data-testid="logo" viewBox="0 0 160 90" role="img" aria-label="Agrichain logo">
+      <rect width="160" height="90" fill="#e6e6e6"/>
+      <circle cx="115" cy="28" r="16" fill="#b3b3b3"/>
+      <path d="M25 80 L60 35 L85 62 L100 48 L135 80 Z" fill="#b3b3b3"/>
+    </svg>
+    <h1 class="site-title" data-testid="site-title">Agrichain</h1>
+    <nav class="auth-links">
+      <a href="/login" data-testid="login-link">Login</a>
+      <a href="/register" data-testid="register-link">Register</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

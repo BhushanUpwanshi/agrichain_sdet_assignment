@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Agrichain - Result{% endblock %}
+
+{% block content %}
+  <p class="output-label" data-testid="output-label">Output is:</p>
+  <p class="output-value" data-testid="output-value">{{ output }}</p>
+  <form method="get" action="/qa/input">
+    <button type="submit" data-testid="back-home-button">Back to Home</button>
+  </form>
+{% endblock %}

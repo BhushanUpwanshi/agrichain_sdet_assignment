@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Agrichain - Longest Substring{% endblock %}
+
+{% block content %}
+  <form method="post" action="/qa/result" data-testid="input-form">
+    <div class="stack">
+      <input type="text" name="input_string" placeholder="Enter String Input..."
+             aria-label="String input" data-testid="string-input" value="{{ value }}">
+      {% if error %}
+        <p class="error" role="alert" data-testid="error-message">{{ error }}</p>
+      {% endif %}
+      <button type="submit" data-testid="submit-button">Submit</button>
+    </div>
+  </form>
+{% endblock %}
