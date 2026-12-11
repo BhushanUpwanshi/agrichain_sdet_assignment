@@ -1,0 +1,7 @@
+browser: chrome
+headless: false
+explicit_wait: 10
+
+window:
+  width: 1366
+  height: 768
