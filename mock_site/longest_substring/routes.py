@@ -3,7 +3,7 @@ from werkzeug import Request, Response
 from mock_site.server import template_env
 from src.longest_substring.longest_substring import LongestSubstring
 
-MAX_LENGTH = 10_000
+MAX_LENGTH = 1_000
 
 env = template_env(Path(__file__).parent / "templates")
 longest_substring_instance = LongestSubstring()

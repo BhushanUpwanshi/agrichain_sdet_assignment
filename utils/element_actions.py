@@ -18,7 +18,8 @@ class ElementActions:
 
 
     def click(self, locator: Locator):
-        self.wait.until(EC.element_to_be_clickable(locator)).click()
+        self.wait.until(EC.element_to_be_clickable(locator),
+        message=f"Element not clickable:{locator}").click()
     
     def type(self, locator: Locator, text: str):
         element = self.find(locator)
