@@ -1,3 +1,5 @@
+allure-pytest-bdd==2.16.2
+allure-python-commons==2.16.2
 attrs==26.1.0
 certifi==2026.11.20
 cffi==2.1.1
@@ -21,8 +23,7 @@ PySocks==1.7.1
 pytest==9.2.0
 pytest-bdd==9.0.1
 pytest-check==3.2.0
-pytest-html==4.2.0
-pytest-metadata==3.1.1
+pytest-json-ctrf==0.6.5
 pytest-xdist==3.8.0
 pytest_httpserver==1.2.1
 PyYAML==6.0.4

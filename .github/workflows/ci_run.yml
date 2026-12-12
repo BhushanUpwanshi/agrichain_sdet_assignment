@@ -1,0 +1,99 @@
+name: CI Run
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: pytest tests/unit
+
+  ui:
+    name: UI tests (${{ matrix.browser }})
+    needs: unit                 # no point opening browsers if the logic is broken
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Run UI tests
+        run: pytest tests/ui --browser=${{ matrix.browser }} --headless=true
+
+      - name: Test summary
+        if: always()
+        uses: ctrf-io/github-test-reporter@v1
+        with:
+          report-path: reports/ctrf-report.json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-${{ matrix.browser }}
+          path: reports/
+
+  report:
+    name: Publish Allure report
+    needs: ui
+    if: always() && github.ref == 'refs/heads/main'   # publish from main only, even if tests failed
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Download reports from the UI jobs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: reports-*
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Generate one Allure report per browser
+        run: |
+          for browser in chrome firefox; do
+            npx --yes allure-commandline generate "reports-$browser/allure-results" \
+              -o "site/$browser" --clean
+          done
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html><head><meta charset="utf-8"><title>Allure reports</title></head>
+          <body>
+            <h1>Allure reports</h1>
+            <ul>
+              <li><a href="chrome/">Chrome</a></li>
+              <li><a href="firefox/">Firefox</a></li>
+            </ul>
+          </body></html>
+          EOF
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

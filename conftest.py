@@ -4,7 +4,7 @@ from drivers.driver_factory import create_driver
 from mock_site.server import start_server
 from pathlib import Path
 from utils.screenshots import save_screenshot
-import pytest_html
+import allure
 
 ROOT = Path(__file__).parent
 
@@ -32,15 +32,14 @@ def pytest_configure(config):
 def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
-
-    # when a UI test fails: save a PNG to reports/screenshots and embed it in report.html
+    
     if report.when == "call" and report.failed:
-        driver = getattr(item, "driver", None)
-        if driver:
-            save_screenshot(driver, item.name)
-            extras = getattr(report, "extras", [])
-            extras.append(pytest_html.extras.png(driver.get_screenshot_as_base64()))
-            report.extras = extras
+            driver = getattr(item, "driver", None)
+            if driver:
+                save_screenshot(driver, item.name)
+                allure.attach(driver.get_screenshot_as_png(), 
+                            name="screenshot",
+                            attachment_type=allure.attachment_type.PNG)
 
 @pytest.fixture(scope="session")
 def settings(pytestconfig):
