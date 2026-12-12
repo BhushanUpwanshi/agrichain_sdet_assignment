@@ -30,3 +30,9 @@ class InputPage(BasePage):
 
     def is_error_displayed(self) -> bool:
         return self.actions.is_displayed(self.ERROR_MESSAGE)
+
+    def press_enter(self):
+        self.actions.press_enter(self.STRING_INPUT)
+
+    def get_input_label(self) -> str:
+        return self.actions.get_attribute(self.STRING_INPUT, "aria-label")

@@ -27,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chrome, firefox]
+        browser: [chrome, firefox, edge]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,7 +76,7 @@ jobs:
 
       - name: Generate one Allure report per browser
         run: |
-          for browser in chrome firefox; do
+          for browser in chrome firefox edge; do
             npx --yes allure-commandline generate "reports-$browser/allure-results" \
               -o "site/$browser" --clean
           done
@@ -88,6 +88,7 @@ jobs:
             <ul>
               <li><a href="chrome/">Chrome</a></li>
               <li><a href="firefox/">Firefox</a></li>
+              <li><a href="edge/">Edge</a></li>
             </ul>
           </body></html>
           EOF

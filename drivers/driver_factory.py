@@ -16,8 +16,14 @@ def create_driver(settings: Settings) -> webdriver.Remote:
             options.add_argument("-headless")
         driver = webdriver.Firefox(options=options)
     
-    else:
-        raise ValueError(f"Unsupported browser '{settings.browser}'. Use chrome or firefox.")
+    elif browser == "edge":
+        options = webdriver.EdgeOptions()
+        if settings.headless:
+            options.add_argument("--headless=new")
+        driver = webdriver.Edge(options=options)
 
+    else:
+        raise ValueError(f"Unsupported browser '{settings.browser}'. Use chrome, firefox or edge.")
+    
     driver.set_window_size(settings.window_width, settings.window_height)
     return driver

@@ -1,0 +1,40 @@
+ID,Title,Area,Priority,Steps,Expected Result,Type,Automated In,Why Manual
+TC_LS_001,Examples from the brief,Functional,High,"Open the home page, enter abcabcbb / bbbbb / pwwkew, click Submit",Result page shows 3 / 1 / 3,Automated,features/longest_substring/submit.feature,
+TC_LS_002,Edge case strings,Functional,High,"Enter a / abba / dvdf / aA / 12!@12 / a b c a / éàéà / a to z, click Submit",Shows 1 / 2 / 3 / 2 / 4 / 3 / 2 / 26,Automated,features/longest_substring/submit.feature,
+TC_LS_003,Single space,Functional,Medium,"Enter one space, click Submit",Shows 1,Automated,features/longest_substring/submit.feature,
+TC_LS_004,Spaces at the start and end,Functional,Medium,"Enter ' ab ' (space before and after), click Submit",Shows 3,Automated,features/longest_substring/submit.feature,
+TC_LS_005,Only spaces,Functional,Medium,"Enter three spaces, click Submit",Shows 1,Automated,features/longest_substring/submit.feature,
+TC_LS_006,Emoji,Functional,Low,"Paste 😀😀a, click Submit",Shows 2,Manual,,Selenium can't type emoji into Chrome. Setting the value with JavaScript would skip real typing so the test would prove nothing
+TC_LS_007,Pasted text,Functional,Low,"Copy pwwkew from another app, paste with Ctrl+V, click Submit",Shows 3,Manual,,Needs the real clipboard. The CI machines run without a desktop so there is no clipboard to paste from
+TC_LS_008,Empty input,Validation,High,Click Submit without typing anything,Error 'Please enter a string.' and no result page,Automated,features/longest_substring/validation.feature,
+TC_LS_009,Input over 1000 characters,Validation,High,"Enter 1001 characters, click Submit","Error 'Input must be 1,000 characters or fewer.'",Automated,features/longest_substring/validation.feature,
+TC_LS_010,Exactly 1000 characters,Validation,High,"Enter 1000 characters, click Submit",Result page opens with the correct length,Automated,features/longest_substring/validation.feature,
+TC_LS_011,Submit again after an error,Validation,Medium,"Click Submit empty, then enter abc and click Submit",Error first and then the result page with 3,Automated,features/longest_substring/validation.feature,
+TC_LS_012,Text stays after the length error,Validation,Low,"Enter 1001 characters, click Submit",Error is shown and the box still holds what was typed,Automated,features/longest_substring/validation.feature,
+TC_LS_013,Enter key submits,Validation,Medium,"Type abc, press Enter",Result page shows 3,Automated,features/longest_substring/validation.feature,
+TC_LS_014,Double-click on Submit,Validation,Low,"Type abc, double-click Submit fast",One result page with 3 and no error,Manual,,Depends on how fast the second click lands so a script would pass or fail at random
+TC_LS_015,Header on the home page,UI,High,Open the home page,"Logo, Agrichain title, Login and Register links are visible",Automated,features/longest_substring/navigation.feature,
+TC_LS_016,Header on the result page,UI,Medium,Submit abc,Same header on the result page,Automated,features/longest_substring/navigation.feature,
+TC_LS_017,Placeholder text,UI,Low,Open the home page,Input box shows 'Enter String Input...',Automated,features/longest_substring/navigation.feature,
+TC_LS_018,Back to Home,Navigation,High,"Submit abc, click Back to Home",Home page opens with an empty input box,Automated,features/longest_substring/navigation.feature,
+TC_LS_019,Browser back button,Navigation,Medium,"Submit abc, press the browser Back button",Home page opens,Automated,features/longest_substring/navigation.feature,
+TC_LS_020,Result page opened directly,Navigation,Medium,Open /qa/result in a new tab,Redirects to the home page,Automated,features/longest_substring/navigation.feature,
+TC_LS_021,Login and Register links,Navigation,Medium,Click Login. Go back and click Register,Login page and Register page open,Automated,features/longest_substring/navigation.feature,
+TC_LS_022,Input box label,UI,Low,Inspect the input box,It has the label 'String input' so screen readers can name it,Automated,features/longest_substring/navigation.feature,
+TC_LS_023,Refresh on the result page,Navigation,Medium,"Submit abc, press F5 on the result page",Browser asks to resend the form. Confirming shows 3 again,Manual,,The resend prompt is a browser popup outside the page and Selenium can't click it reliably
+TC_LS_024,URL after an error,Navigation,Low,"Click Submit empty, look at the address bar",URL should stay on the home page,Manual,,The brief doesn't say what should happen. Right now the error shows under /qa/result so I'd raise it with the team before writing a test
+TC_LS_025,Script and SQL-like input,Security,High,Submit <script>alert(1)</script> / <b>bold</b> / ' OR '1'='1,"Shows 13 / 7 / 5, nothing runs and no popup",Automated,features/longest_substring/security.feature,
+TC_LS_026,Script shown back after an error,Security,High,"Enter <script>alert(1)</script> plus enough text to pass 1000 characters, click Submit","Error is shown, the box shows the text as typed and no popup",Automated,features/longest_substring/security.feature,
+TC_LS_027,Form posted without the input field,Security,Medium,Send a POST to /qa/result with no input_string field using curl,Home page with 'Please enter a string.',Manual,,Checks the server and not the page. Here the server is my own mock so a test would only check my mock
+TC_LS_028,HTTPS,Security,High,"Open https://agrichain.com, check the padlock",Valid certificate and no warnings,Manual,,Only possible on the real site. The mock runs on plain http on my machine
+TC_LS_029,Chrome,Browsers,High,Run the UI suite in Chrome,All scenarios pass,Automated,.github/workflows/ci_run.yml,
+TC_LS_030,Firefox,Browsers,High,Run the UI suite in Firefox,All scenarios pass,Automated,.github/workflows/ci_run.yml,
+TC_LS_031,Edge,Browsers,Medium,Run the UI suite in Edge,All scenarios pass,Automated,.github/workflows/ci_run.yml,
+TC_LS_032,Phone browsers,Browsers,Medium,Open the site on an Android and an iPhone browser and run the main flow,Page fits the screen and results are correct,Manual,,For a two-page form a quick check on real phones is faster than setting up Appium with emulators
+TC_LS_033,Matches the design,Look and feel,Low,Compare both pages with the design screenshots,"Layout, text and spacing match",Manual,,Whether it looks right is a judgement call
+TC_LS_034,Small screen,Look and feel,Medium,Open both pages at 360px width,Everything is visible without scrolling sideways,Manual,,A script can check the elements exist but not that the page looks right
+TC_LS_035,Zoom to 200%,Look and feel,Low,"Zoom to 200%, use the main flow",Text stays readable and buttons still work,Manual,,Same as above. Needs someone to look at it
+TC_LS_036,Keyboard only,Accessibility,Medium,"Use Tab, typing and Enter only, no mouse","Can reach the box, Submit and Back to Home in a sensible order with a visible focus outline",Manual,,The visible focus outline needs a person to see it
+TC_LS_037,Screen reader reads the error,Accessibility,Medium,"Turn on a screen reader, click Submit empty",The error is read out,Manual,,Needs a screen reader running and a person listening
+TC_LS_038,Text is easy to read,Accessibility,Low,Check text and error colour in Chrome DevTools,Text stands out clearly from the background,Manual,,One-time check. The colours won't change unless the design does
+TC_LS_039,Response time,Performance,Medium,"On the real site, submit 1000 characters and time it",Result page in under a second,Manual,,The mock runs on my own machine so any timing from it means nothing

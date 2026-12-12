@@ -37,3 +37,15 @@ Feature: Longest substring result
     Scenario: A single space counts as one character
         When the user submits " "
         Then the result page shows "1"
+
+    
+    @regression @TC_LS_004
+    Scenario: Spaces at the start and end are counted
+        When the user submits " ab "
+        Then the result page shows "3"
+
+    
+    @regression @TC_LS_005
+    Scenario: Input with only spaces
+        When the user submits "   "
+        Then the result page shows "1"

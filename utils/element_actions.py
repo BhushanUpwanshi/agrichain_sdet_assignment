@@ -3,6 +3,7 @@ from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
+from selenium.webdriver.common.keys import Keys
 
 Locator = tuple[str, str]
 
@@ -46,3 +47,6 @@ class ElementActions:
             return True
         except TimeoutException:
             return False
+
+    def press_enter(self, locator: Locator) -> None:
+        self.find(locator).send_keys(Keys.ENTER)
